@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Chat Client</title>
+    <style>
+        body {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            margin: 0;
+            padding: 20px;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        #chat-log {
+            flex-grow: 1;
+            border: 1px solid #333;
+            padding: 10px;
+            overflow-y: scroll;
+            background-color: #000;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        #chat-input {
+            font-family: inherit;
+            font-size: inherit;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #333;
+            box-sizing: border-box;
+            background-color: #252526;
+            color: #d4d4d4;
+            outline: none;
+        }
+        #chat-input:focus {
+            border-color: #007acc;
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-log"></div>
+    <input type="text" id="chat-input" placeholder="Type a message and press Enter..." autocomplete="off">
+
+    <script>
+        const chatLog = document.getElementById('chat-log');
+        const chatInput = document.getElementById('chat-input');
+        const socket = new WebSocket('ws://' + window.location.host);
+
+        socket.onopen = () => {
+            addLogMessage('System: Connected to server.');
+        };
+
+        socket.onmessage = (event) => {
+            addLogMessage(event.data);
+        };
+
+        socket.onclose = () => {
+            addLogMessage('System: Disconnected from server. Attempting to reconnect...');
+        };
+
+        socket.onerror = () => {
+             addLogMessage('System: Connection error.');
+        }
+
+        chatInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && chatInput.value) {
+                if (socket.readyState === WebSocket.OPEN) {
+                    socket.send(chatInput.value);
+                    chatInput.value = '';
+                } else {
+                    addLogMessage("System: Cannot send message, not connected.");
+                }
+            }
+        });
+
+        function addLogMessage(message) {
+            const messageElement = document.createElement('div');
+            messageElement.textContent = message;
+            chatLog.appendChild(messageElement);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+    </script>
+</body>
+</html>
+
