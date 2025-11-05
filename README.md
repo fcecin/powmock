@@ -21,3 +21,7 @@ Supporting articles:
 * https://medium.com/@fcecin/nanoeconomic-systems-6ed929f05195
 * https://medium.com/@fcecin/having-fun-with-nanotokens-48d00f592deb
 * https://medium.com/@fcecin/a-new-digital-currency-system-ba6e40a5534a
+
+Internal Hackathon #2 2025 video sessions:
+* Session 1: https://www.youtube.com/watch?v=mPw2-816CUY
+* Session 2: https://www.youtube.com/watch?v=b67IKkg7-JA
